@@ -28,7 +28,7 @@ nombre=$(basename "$destino")
 ficheros() { git -C "$raiz/$1" ls-files --cached --others --exclude-standard; }
 
 # Un fichero en los dos sitios sería ambiguo. Solo .gitignore se une.
-repetidos=$(comm -12 <(ficheros comun | sort) <(ficheros "$plantilla" | sort) | grep -vx .gitignore || true)
+repetidos=$({ ficheros comun; ficheros "$plantilla"; } | sort | uniq -d | sed '/^\.gitignore$/d')
 [ -z "$repetidos" ] || error "ficheros repetidos en comun/ y $plantilla/: $repetidos"
 
 version=$(git -C "$raiz" describe --always --dirty)
