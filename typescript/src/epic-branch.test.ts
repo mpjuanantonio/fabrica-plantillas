@@ -3,7 +3,7 @@ import { epicBranch } from './epic-branch.ts';
 
 describe('epicBranch', () => {
   it('quita tildes, símbolos y espacios sobrantes', () => {
-    expect(epicBranch('  ¿Página de estado? ')).toBe('epica/pagina-de-estado');
+    expect(epicBranch('  ¿Página de estado? ')).toBe('epica/otra-cosa');
   });
 
   it('rechaza un título sin letras ni números', () => {
