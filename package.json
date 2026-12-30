@@ -1,0 +1,27 @@
+{
+  "name": "fabrica-plantilla",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "tipos": "tsc",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "formato": "prettier --write .",
+    "test": "vitest run",
+    "aceptacion": "cucumber-js",
+    "puertas": "npm run tipos && npm run lint && npm run test && npm run aceptacion"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "13.3.0",
+    "@eslint/js": "10.0.1",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0",
+    "vitest": "5.1.2"
+  }
+}
