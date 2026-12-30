@@ -7,6 +7,6 @@ describe('epicBranch', () => {
   });
 
   it('rechaza un título sin letras ni números', () => {
-    expect(() => epicBranch('¿?')).toThrow('no tiene letras ni números');
+    expect(() => epicBranch('¿?')).toThrow('otro mensaje');
   });
 });
