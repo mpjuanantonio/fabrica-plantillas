@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Crea un proyecto juntando comun/ con la plantilla elegida.
+set -euo pipefail
+
+raiz=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+error() { echo "Error: $*" >&2; exit 1; }
+
+if [ $# -ne 2 ]; then
+  echo "Uso: ./nuevo-proyecto PLANTILLA CARPETA-NUEVA" >&2
+  echo "Plantillas:" >&2
+  for calidad in "$raiz"/*/.github/workflows/calidad.yml; do
+    echo "  $(basename "${calidad%/.github/workflows/calidad.yml}")" >&2
+  done
+  exit 2
+fi
+
+plantilla=$1
+destino=$2
+nombre=$(basename "$destino")
+
+[[ $plantilla =~ ^[a-z0-9-]+$ && -f $raiz/$plantilla/.github/workflows/calidad.yml ]] \
+  || error "no existe la plantilla «$plantilla»"
+[[ $nombre =~ ^[a-z0-9][a-z0-9-]*$ ]] \
+  || error "el nombre «$nombre» solo puede llevar minúsculas, números y guiones"
+[ ! -e "$destino" ] || error "ya existe $destino"
+
+# Lo que Git ignora (node_modules, .env) no se copia.
+ficheros() { git -C "$raiz/$1" ls-files --cached --others --exclude-standard; }
+
+# Un fichero en los dos sitios sería ambiguo. Solo .gitignore se une.
+repetidos=$(comm -12 <(ficheros comun | sort) <(ficheros "$plantilla" | sort) | grep -vx .gitignore || true)
+[ -z "$repetidos" ] || error "ficheros repetidos en comun/ y $plantilla/: $repetidos"
+
+version=$(git -C "$raiz" describe --always --dirty)
+mkdir -p "$destino"
+for origen in comun "$plantilla"; do
+  ficheros "$origen" | while IFS= read -r fichero; do
+    mkdir -p "$destino/$(dirname "$fichero")"
+    if [ "$fichero" = .gitignore ]; then
+      cat "$raiz/$origen/$fichero" >> "$destino/$fichero"
+    else
+      cp -p "$raiz/$origen/$fichero" "$destino/$fichero"
+    fi
+  done
+done
+
+grep -rlE 'NOMBRE-DEL-PROYECTO|NOMBRE-DE-PLANTILLA|VERSION-DE-PLANTILLA' "$destino" | while IFS= read -r fichero; do
+  sed -i "s/NOMBRE-DEL-PROYECTO/$nombre/g; s/NOMBRE-DE-PLANTILLA/$plantilla/g; s/VERSION-DE-PLANTILLA/$version/g" "$fichero"
+done
+
+git -C "$destino" init -q -b main
+echo "Creado $destino con la plantilla $plantilla ($version)."
+echo "Siguiente: «Crear un proyecto» en el README de fabrica-plantillas."

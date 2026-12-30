@@ -3,11 +3,9 @@
 Qué es y para quién: `docs/producto.md`. Decisiones ya tomadas: `docs/decisiones/`.
 Si el código y esos documentos no coinciden, para y pregunta.
 
-## Comandos
+Comandos, estilo y configuración propios del lenguaje:
 
-- `npm ci`: instala las versiones exactas del lockfile
-- `npm run puertas`: tipos, lint, tests y escenarios. Pásalo antes de cada commit
-- `npm run formato`: corrige el formato
+@docs/lenguaje.md
 
 ## Cómo se trabaja
 
@@ -32,10 +30,8 @@ Para y pide permiso antes de tocar:
 - accesos y secretos
 - migraciones de datos
 - los `.feature` de `tests/aceptacion/`: los escribe la persona; tú solo escribes los pasos
-- `.github/`, `.claude/` y la configuración de las puertas (`eslint.config.js`, `tsconfig.json`,
-  `vitest.config.ts`, `cucumber.js`, `.gitleaks*` y los scripts de `package.json`)
+- `.github/`, `.claude/`, `.gitleaks*` y la configuración de las puertas (lista en `docs/lenguaje.md`)
 
-## Estilo
+## Idioma
 
 - Código e identificadores en inglés. Documentación, escenarios, commits y mensajes en español.
-- Node ejecuta TypeScript sin compilar: los imports llevan `.ts` y no se usan `enum` ni `namespace`.

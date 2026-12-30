@@ -5,8 +5,8 @@ description: Reúne las evidencias de una épica terminada, abre su PR hacia mai
 
 # Cerrar una épica
 
-1. **Comprueba** que todas las tareas del plan están fusionadas en `epica/<nombre>`, y ejecuta ahí
-   `npm run puertas`.
+1. **Comprueba** que todas las tareas del plan están fusionadas en `epica/<nombre>`, y pasa ahí las
+   puertas con el comando de `docs/lenguaje.md`.
 2. **Abre un único PR** hacia `main` con:
    - el resultado de cada escenario, copiado de la ejecución
    - los cambios delicados, con enlace al fichero

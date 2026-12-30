@@ -1,0 +1,53 @@
+name: calidad
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: calidad-${{ github.ref }}
+  cancel-in-progress: true
+
+# Cada plantilla tiene su trabajo: genera un proyecto y pasa sus puertas.
+# Al añadir una, ponla también en `needs` de `calidad`, que es lo que exigen las reglas de rama.
+jobs:
+  comun:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: El script no tiene errores
+        run: shellcheck nuevo-proyecto
+      - name: Este repositorio usa la misma puerta de secretos que reparte
+        run: cmp .github/workflows/secretos.yml comun/.github/workflows/secretos.yml
+
+  typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: typescript/.nvmrc
+      - run: ./nuevo-proyecto typescript "$RUNNER_TEMP/proyecto-prueba"
+      - run: npm ci && npm run puertas
+        working-directory: ${{ runner.temp }}/proyecto-prueba
+
+  calidad:
+    needs: [comun, typescript]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Todas las plantillas en verde
+        env:
+          CORRECTO: ${{ !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') && !contains(needs.*.result, 'skipped') }}
+        run: test "$CORRECTO" = true

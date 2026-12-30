@@ -1,6 +1,4 @@
-node_modules/
-dist/
-coverage/
+# Secretos y ajustes personales
 .env
 .env.*
 !.env.ejemplo

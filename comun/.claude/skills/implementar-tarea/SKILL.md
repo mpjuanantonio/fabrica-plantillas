@@ -10,7 +10,7 @@ description: Implementa una sola tarea de una épica con el plan aprobado, desde
 2. **Crea la rama** `tarea/<épica>-<n>` desde `epica/<épica>` actualizada.
 3. **Escribe primero la prueba** y comprueba que falla por el motivo esperado.
 4. **Escribe lo mínimo** para que pase. Después, ordena el código sin cambiar lo que hace.
-5. **Pasa `npm run puertas`.** Si falla, arregla la causa; nunca la prueba ni la regla.
+5. **Pasa las puertas** con el comando de `docs/lenguaje.md`. Si falla, arregla la causa; nunca la prueba ni la regla.
 6. **Revisa tu diff** contra la tarea: ¿sobra algo?, ¿falta algún caso?, ¿toca una zona delicada?
 7. **Abre el PR** hacia `epica/<épica>`, nunca hacia `main`, con la plantilla rellena. En «Cómo se ha
    comprobado» pon lo que has ejecutado y su resultado, no lo que debería pasar.
