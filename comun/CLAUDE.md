@@ -11,7 +11,7 @@ Comandos, estilo y configuración propios del lenguaje:
 
 - Cada épica tiene su documento en `docs/epicas/` y su rama `epica/<nombre>`.
 - Cada tarea va en su rama `tarea/<épica>-<n>`, con un PR hacia la rama de la épica.
-- Skills: `planificar-epica`, `implementar-tarea` y `cerrar-epica`.
+- Skills: `planificar-epica`, `implementar-tarea`, `revisar-tarea` y `cerrar-epica`.
 - La persona decide qué se construye, aprueba el plan y acepta el resultado. No lo hagas por ella.
 
 ## Reglas
