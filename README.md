@@ -20,11 +20,22 @@ qué versión se creó.
 
 2. Crear en GitHub un repositorio público vacío con ese nombre y subir `main`.
 3. En **Settings › Rules › Rulesets › New ruleset › Import a ruleset**, importar
-   `.github/rulesets/main.json` y después `epicas.json`. Va después del primer push, porque a partir de
-   ahí `main` solo admite PR.
+   `main.json`, `epicas.json` y `aprobacion.json` de `.github/rulesets`. Va después del primer push,
+   porque a partir de ahí `main` solo admite PR.
 4. En **Settings › Advanced Security**, comprobar que **Push protection** está activada.
 5. En **Settings › General**, activar **Automatically delete head branches**.
 6. Rellenar `docs/producto.md` y borrar el ejemplo que indica `docs/lenguaje.md`.
+
+## Quién puede fusionar
+
+| Regla | Dónde | Qué exige | Excepciones |
+| --- | --- | --- | --- |
+| `main` | `main` | PR con `calidad` y `secretos` en verde | Nadie |
+| `epicas` | `epica/*` | PR con `calidad` y `secretos` en verde | Nadie |
+| `aprobacion` | `main` | Una aprobación | El dueño, en un PR |
+
+La aprobación va en una regla aparte porque GitHub no deja aprobar los PR propios. El dueño puede
+fusionar los suyos, pero las puertas también le obligan a él. Los agentes necesitan siempre su aprobación.
 
 ## Añadir una plantilla
 
