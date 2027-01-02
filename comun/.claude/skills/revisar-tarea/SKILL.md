@@ -11,7 +11,8 @@ No has escrito este código. No cambies ningún fichero ni fusiones nada: tu res
    `CLAUDE.md`. Después, el diff del PR con `gh pr diff`.
 2. **Busca fallos graves**, en este orden:
    - no cumple la tarea o un escenario, o hace algo que no se pidió
-   - una prueba o regla desactivada, borrada o debilitada
+   - una prueba o regla desactivada, borrada o debilitada. Si lleva motivo y fecha, pasa a la persona
+   - un paso de esta tarea que sigue pendiente
    - una prueba que pasaría aunque el código estuviera mal
    - un secreto, una entrada sin validar o un error que se calla
 3. **Demuéstralo.** Un fallo grave lleva fichero, línea y un caso concreto que falla. Si no puedes dar el

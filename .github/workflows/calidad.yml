@@ -38,7 +38,7 @@ jobs:
         with:
           node-version-file: typescript/.nvmrc
       - run: ./nuevo-proyecto typescript "$RUNNER_TEMP/proyecto-prueba"
-      - run: npm ci && npm run puertas
+      - run: npm ci && npm run puertas && npm run aceptacion:completa
         working-directory: ${{ runner.temp }}/proyecto-prueba
 
   calidad:

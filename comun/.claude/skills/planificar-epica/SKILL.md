@@ -20,3 +20,5 @@ pide a la persona que rellene la parte 1. No la escribas tú.
    «terminada cuando» comprobable. Marca las que tocan zonas delicadas según `CLAUDE.md`.
 6. **Para y pide que apruebe el plan.** Solo la persona pone la fecha de aprobación. Sin ella no se
    crea la rama de la épica ni se programa nada.
+7. **Con el plan aprobado**, crea `epica/<nombre>` con la especificación, los escenarios y sus pasos, todos
+   pendientes. Cada tarea del plan dice qué escenarios deja terminados.

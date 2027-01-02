@@ -19,6 +19,7 @@ Comandos, estilo y configuración propios del lenguaje:
 1. Haz solo lo que pide la tarea. Lo demás que encuentres, anótalo en el PR.
 2. Primero la prueba que falla, después el código que la arregla.
 3. No desactives, borres ni debilites una prueba o una regla de lint para que pase una puerta.
+   Si hace falta una excepción, la decide la persona: `docs/lenguaje.md`.
 4. No escribas secretos en ficheros, commits ni registros. El repositorio es público.
 5. No añadas dependencias sin explicar en el PR por qué hacen falta.
 6. Tras tres intentos fallidos con el mismo problema, para y explica qué has probado.
