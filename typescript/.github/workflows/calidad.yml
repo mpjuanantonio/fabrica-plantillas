@@ -40,3 +40,6 @@ jobs:
       - name: Escenarios de aceptación
         if: ${{ !cancelled() && steps.instalar.outcome == 'success' }}
         run: npm run aceptacion
+      - name: Ningún escenario pendiente en main
+        if: ${{ !cancelled() && steps.instalar.outcome == 'success' && (github.base_ref == 'main' || github.ref_name == 'main') }}
+        run: npm run aceptacion:completa

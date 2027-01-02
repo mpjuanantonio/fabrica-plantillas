@@ -6,7 +6,7 @@ description: Reúne las evidencias de una épica terminada, abre su PR hacia mai
 # Cerrar una épica
 
 1. **Comprueba** que todas las tareas del plan están fusionadas en `epica/<nombre>`, y pasa ahí las
-   puertas con el comando de `docs/lenguaje.md`.
+   puertas de `docs/lenguaje.md`, también la que exige que no quede ningún escenario pendiente.
 2. **Abre un único PR** hacia `main` con:
    - el resultado de cada escenario, copiado de la ejecución
    - los cambios delicados, con enlace al fichero

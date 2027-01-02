@@ -12,6 +12,7 @@
     "formato": "prettier --write .",
     "test": "vitest run",
     "aceptacion": "cucumber-js",
+    "aceptacion:completa": "cucumber-js --strict",
     "puertas": "npm run tipos && npm run lint && npm run test && npm run aceptacion"
   },
   "devDependencies": {
